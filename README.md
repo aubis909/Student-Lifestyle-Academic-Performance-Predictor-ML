@@ -1,6 +1,14 @@
-# Student Performance Lab
+# Student Lifestyle & Academic Performance Predictor
 
-A compact machine learning project that estimates student grades and pass probability. The Streamlit app includes interactive profiles, model comparisons and feature importance. Choose between real UCI mathematics records and a clearly labeled synthetic lifestyle simulation.
+An interactive machine learning dashboard that estimates student marks and pass probability from lifestyle inputs. The primary demonstration uses **2,000 synthetic student profiles** generated with a fixed seed. An optional UCI mathematics mode provides a separate real-data comparison.
+
+## Features
+
+- Adjust study hours, sleep hours, attendance, screen time, social media time and stress in Streamlit.
+- Predict marks on a 0–20 scale and estimate the probability of passing.
+- Compare linear and random forest regression, plus logistic and random forest classification against simple baselines.
+- Review cross-validation, held-out metrics, a confusion matrix and permutation feature importance.
+- Regenerate the synthetic CSV and retrain models locally.
 
 ## Run locally
 
@@ -14,16 +22,15 @@ Activate the environment with `.venv\Scripts\Activate.ps1` on Windows PowerShell
 
 ```bash
 python -m pip install -r requirements.txt
-python train.py
 python train.py --synthetic
 python -m streamlit run app.py
 ```
 
-The app also trains in memory if the local model file is absent. Running `train.py` saves the model and refreshes `artifacts/metrics.json`. Retrain after changing dependency versions. Load only model files you created or trust.
+Select **Synthetic lifestyle** in the dashboard. To regenerate the bundled CSV, run `python generate_synthetic.py`. The app can also train in memory when a local model bundle is absent. Load only model files you created or trust.
 
-## Synthetic lifestyle dataset
+## Synthetic dataset
 
-`data/student_lifestyle_synthetic.csv` contains 2,000 simulated profiles. Its fields are listed below.
+The file `data/student_lifestyle_synthetic.csv` contains 2,000 simulated profiles.
 
 | Field | Meaning |
 | --- | --- |
@@ -32,40 +39,38 @@ The app also trains in memory if the local model file is absent. Running `train.
 | `attendance` | Attendance percentage |
 | `screen_hours` | Daily total screen hours |
 | `social_hours` | Daily social media hours, included in screen time |
-| `stress_level` | Ordinal stress rating from 1 to 5 |
+| `stress_level` | Stress rating from 1 to 5 |
 | `marks` | Simulated final grade from 0 to 20 |
 
-Regenerate the CSV with `python generate_synthetic.py`. The generator in `predictor/synthetic.py` uses a fixed seed, bounded distributions, assumed relationships and random noise. The assumptions are illustrative and do not come from measured student outcomes.
+The generator in `predictor/synthetic.py` uses bounded distributions, assumed relationships and random noise. The fixed seed makes the generated records reproducible.
 
-Run `python train.py --synthetic` to refresh `artifacts/synthetic_metrics.json` and the local synthetic model bundle. The dashboard's Synthetic lifestyle option uses this model. Evaluation on simulated records measures how well the model learns the generator. It provides no evidence of real-world predictive accuracy.
+## Model evaluation
 
-The synthetic and UCI datasets have separate feature sets and models. Their results should not be combined.
+The synthetic dataset is split into 1,600 training records and 400 held-out records. Five-fold cross-validation on the training split selects the regression model by MAE and the classifier by balanced accuracy. A pass means at least 10/20.
 
-## Approach
+| Selected synthetic model | Held-out result |
+| --- | --- |
+| Linear regression | 1.78 MAE, 2.21 RMSE |
+| Mean grade baseline | 2.14 MAE |
+| Random forest classifier | 0.70 balanced accuracy, 0.76 ROC AUC |
+| Majority classifier baseline | 0.50 balanced accuracy |
 
-- Use the 395-record mathematics subset of the UCI Student Performance dataset.
-- Predict the final grade (0–20) and separately classify a pass as a grade of at least 10.
-- Use study time, past failures, recorded absences, extracurricular participation, free time and social outings. Earlier grades and demographic fields are excluded.
-- Compare linear regression and random forest against a mean baseline. Compare logistic regression and random forest against a majority baseline.
-- Reserve 20% of records for testing. Select models using five-fold cross-validation on the training portion, with MAE for grades and balanced accuracy for classification. Scaling for linear models is fitted within each training fold.
-- Report held-out MAE, RMSE, accuracy, balanced accuracy, ROC AUC and a confusion matrix. Estimate grade feature importance by shuffling held-out features.
-
-## Results
-
-With the fixed split and seed in `predictor/model.py`, the selected random forest achieved **3.07 MAE** on 79 held-out grades, compared with **3.32** for the mean baseline. The selected classifier achieved **0.61 balanced accuracy** and **0.58 ROC AUC**. Its ordinary accuracy was **0.65**, below the majority baseline of **0.67**. Classification is therefore weak and the displayed probability is not calibrated.
-
-See `artifacts/metrics.json` for all comparisons. Results may vary with library versions.
+See `artifacts/synthetic_metrics.json` for all comparisons. Run `python train.py --synthetic` to refresh these results. Results may vary with library versions.
 
 ## Limitations
 
-The data comes from two Portuguese secondary schools and may not generalize to other populations. The dataset does not establish when absences were recorded, so their availability at prediction time must be checked. Feature importance describes model dependence and does not establish causation. This is an educational demonstration and should not be used for admissions, grading or other high-stakes decisions.
+The synthetic relationships are assumptions. These results measure how well models learn the simulation and provide no evidence of real-world predictive accuracy. The displayed probabilities are uncalibrated. Real student data and independent validation would be needed before practical use. Avoid using the tool for admissions, grading or other high-stakes decisions.
+
+## Optional UCI comparison
+
+The dashboard also offers a separate model trained on 395 mathematics records from the UCI Student Performance dataset. This mode uses study time, past failures, absences, activities, free time and social outings. It excludes earlier grades. Run `python train.py` to regenerate its model and `artifacts/metrics.json`.
+
+The UCI records come from two Portuguese secondary schools. Absence timing is unclear and results may not generalize to other schools. The selected grade model achieved 3.07 MAE on 79 held-out records. Classification was weak at 0.61 balanced accuracy and 0.58 ROC AUC.
+
+Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine Learning Repository. [DOI 10.24432/C5TG7T](https://doi.org/10.24432/C5TG7T). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original mathematics subset is bundled as `data/student-mat.csv`.
 
 ## Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-## Data attribution
-
-Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine Learning Repository. [DOI 10.24432/C5TG7T](https://doi.org/10.24432/C5TG7T). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled `data/student-mat.csv` is the original mathematics subset. The training code selects and encodes a subset of its columns.
