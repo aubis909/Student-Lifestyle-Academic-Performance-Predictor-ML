@@ -1,0 +1,82 @@
+{
+  "rows": 395,
+  "train_rows": 316,
+  "test_rows": 79,
+  "selected_regressor": "Random forest",
+  "selected_classifier": "Random forest",
+  "regression": {
+    "Mean baseline": {
+      "cv_mae": 3.464888794780099,
+      "test_mae": 3.3218234257330552,
+      "test_rmse": 4.4816964721751225
+    },
+    "Linear regression": {
+      "cv_mae": 3.3171821849046794,
+      "test_mae": 3.433263488574437,
+      "test_rmse": 4.444933007345159
+    },
+    "Random forest": {
+      "cv_mae": 3.1193000199532364,
+      "test_mae": 3.065218562868483,
+      "test_rmse": 4.019588861513905
+    }
+  },
+  "classification": {
+    "Majority baseline": {
+      "cv_balanced_accuracy": 0.5,
+      "test_accuracy": 0.6708860759493671,
+      "test_balanced_accuracy": 0.5,
+      "test_roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          26
+        ],
+        [
+          0,
+          53
+        ]
+      ]
+    },
+    "Logistic regression": {
+      "cv_balanced_accuracy": 0.6257530454042082,
+      "test_accuracy": 0.6455696202531646,
+      "test_balanced_accuracy": 0.5497097242380261,
+      "test_roc_auc": 0.5925253991291727,
+      "confusion_matrix": [
+        [
+          7,
+          19
+        ],
+        [
+          9,
+          44
+        ]
+      ]
+    },
+    "Random forest": {
+      "cv_balanced_accuracy": 0.6318383167220377,
+      "test_accuracy": 0.6455696202531646,
+      "test_balanced_accuracy": 0.6084905660377358,
+      "test_roc_auc": 0.5780116110304789,
+      "confusion_matrix": [
+        [
+          13,
+          13
+        ],
+        [
+          15,
+          38
+        ]
+      ]
+    }
+  },
+  "permutation_mae_increase": {
+    "studytime": 0.07123287360270432,
+    "failures": 0.44722201646968596,
+    "absences": 0.6365525752816191,
+    "activities": 0.041023889348447896,
+    "freetime": 0.005927618176938365,
+    "goout": 0.2626103129026525
+  }
+}
