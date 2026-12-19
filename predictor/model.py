@@ -58,6 +58,11 @@ def input_frame(values):
 
 def train(path=DATA):
     X, grades = load_data(path)
+    return train_arrays(X, grades)
+
+
+def train_arrays(X, grades):
+    """Evaluate a dataset with the same reproducible split and model selection."""
     passed = (grades >= PASS_MARK).astype(int)
     train_idx, test_idx = train_test_split(
         np.arange(len(X)), test_size=0.2, random_state=SEED, stratify=passed,
@@ -112,7 +117,7 @@ def train(path=DATA):
         "rows": len(X), "train_rows": len(train_idx), "test_rows": len(test_idx),
         "selected_regressor": best_reg, "selected_classifier": best_clf,
         "regression": regression, "classification": classification,
-        "permutation_mae_increase": dict(zip(FEATURES, importance.importances_mean.tolist())),
+        "permutation_mae_increase": dict(zip(X.columns, importance.importances_mean.tolist())),
     }
     return {"regressor": fitted_reg[best_reg], "classifier": fitted_clf[best_clf], "metrics": metrics}
 

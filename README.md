@@ -1,6 +1,6 @@
 # Student Performance Lab
 
-A compact machine learning project that estimates a student's final mathematics grade and pass probability from study habits and attendance. The Streamlit app includes an interactive profile, model comparisons and feature importance.
+A compact machine learning project that estimates student grades and pass probability. The Streamlit app includes interactive profiles, model comparisons and feature importance. Choose between real UCI mathematics records and a clearly labeled synthetic lifestyle simulation.
 
 ## Run locally
 
@@ -15,10 +15,31 @@ Activate the environment with `.venv\Scripts\Activate.ps1` on Windows PowerShell
 ```bash
 python -m pip install -r requirements.txt
 python train.py
+python train.py --synthetic
 python -m streamlit run app.py
 ```
 
 The app also trains in memory if the local model file is absent. Running `train.py` saves the model and refreshes `artifacts/metrics.json`. Retrain after changing dependency versions. Load only model files you created or trust.
+
+## Synthetic lifestyle dataset
+
+`data/student_lifestyle_synthetic.csv` contains 2,000 simulated profiles. Its fields are listed below.
+
+| Field | Meaning |
+| --- | --- |
+| `study_hours` | Daily study hours |
+| `sleep_hours` | Sleep hours per night |
+| `attendance` | Attendance percentage |
+| `screen_hours` | Daily total screen hours |
+| `social_hours` | Daily social media hours, included in screen time |
+| `stress_level` | Ordinal stress rating from 1 to 5 |
+| `marks` | Simulated final grade from 0 to 20 |
+
+Regenerate the CSV with `python generate_synthetic.py`. The generator in `predictor/synthetic.py` uses a fixed seed, bounded distributions, assumed relationships and random noise. The assumptions are illustrative and do not come from measured student outcomes.
+
+Run `python train.py --synthetic` to refresh `artifacts/synthetic_metrics.json` and the local synthetic model bundle. The dashboard's Synthetic lifestyle option uses this model. Evaluation on simulated records measures how well the model learns the generator. It provides no evidence of real-world predictive accuracy.
+
+The synthetic and UCI datasets have separate feature sets and models. Their results should not be combined.
 
 ## Approach
 

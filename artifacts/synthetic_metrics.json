@@ -1,0 +1,82 @@
+{
+  "rows": 2000,
+  "train_rows": 1600,
+  "test_rows": 400,
+  "selected_regressor": "Linear regression",
+  "selected_classifier": "Random forest",
+  "regression": {
+    "Mean baseline": {
+      "cv_mae": 2.09475078125,
+      "test_mae": 2.14070125,
+      "test_rmse": 2.690287557237144
+    },
+    "Linear regression": {
+      "cv_mae": 1.7390951918019688,
+      "test_mae": 1.780682101965279,
+      "test_rmse": 2.2137776166662446
+    },
+    "Random forest": {
+      "cv_mae": 1.7824891568326187,
+      "test_mae": 1.8099539420186042,
+      "test_rmse": 2.2557807084977948
+    }
+  },
+  "classification": {
+    "Majority baseline": {
+      "cv_balanced_accuracy": 0.5,
+      "test_accuracy": 0.61,
+      "test_balanced_accuracy": 0.5,
+      "test_roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          156
+        ],
+        [
+          0,
+          244
+        ]
+      ]
+    },
+    "Logistic regression": {
+      "cv_balanced_accuracy": 0.6532067723367263,
+      "test_accuracy": 0.7425,
+      "test_balanced_accuracy": 0.7161097099621689,
+      "test_roc_auc": 0.7887242538881882,
+      "confusion_matrix": [
+        [
+          93,
+          63
+        ],
+        [
+          40,
+          204
+        ]
+      ]
+    },
+    "Random forest": {
+      "cv_balanced_accuracy": 0.6698849344204183,
+      "test_accuracy": 0.705,
+      "test_balanced_accuracy": 0.6969314838167298,
+      "test_roc_auc": 0.7634773013871374,
+      "confusion_matrix": [
+        [
+          103,
+          53
+        ],
+        [
+          65,
+          179
+        ]
+      ]
+    }
+  },
+  "permutation_mae_increase": {
+    "study_hours": 0.32556746121884333,
+    "sleep_hours": 0.013182953865964442,
+    "attendance": 0.28225813128773114,
+    "screen_hours": 0.03359209940468817,
+    "social_hours": 0.013588376243204126,
+    "stress_level": 0.12763488793297492
+  }
+}

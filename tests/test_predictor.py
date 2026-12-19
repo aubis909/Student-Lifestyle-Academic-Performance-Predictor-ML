@@ -1,6 +1,7 @@
 import unittest
 
 from predictor.model import FEATURES, input_frame, load_data
+from predictor import synthetic
 
 
 class PredictorTests(unittest.TestCase):
@@ -26,6 +27,25 @@ class PredictorTests(unittest.TestCase):
             input_frame({k: v for k, v in values.items() if k != "goout"})
         with self.assertRaises(ValueError):
             input_frame({**values, "studytime": 2.5})
+
+    def test_synthetic_reproducibility_and_bounds(self):
+        import pandas as pd
+
+        generated = synthetic.generate()
+        pd.testing.assert_frame_equal(generated, synthetic.generate())
+        self.assertEqual(len(generated), 2000)
+        self.assertTrue((generated.social_hours <= generated.screen_hours).all())
+        self.assertTrue(generated.marks.between(0, 20).all())
+        X, y = synthetic.load_data()
+        self.assertEqual(list(X.columns), synthetic.FEATURES)
+        self.assertEqual(len(X), len(y))
+
+    def test_synthetic_input_validation(self):
+        values = dict(study_hours=4, sleep_hours=7, attendance=80,
+                      screen_hours=3, social_hours=2, stress_level=3)
+        self.assertEqual(synthetic.input_frame(values).shape, (1, 6))
+        with self.assertRaises(ValueError):
+            synthetic.input_frame({**values, "social_hours": 4})
 
 
 if __name__ == "__main__":
